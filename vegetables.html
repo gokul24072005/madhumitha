@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vegetables - GreenHarvest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar glass">
+    <div class="nav-brand">
+      <h2>🌾 GreenHarvest</h2>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="vegetables.html" style="color:var(--primary-color)">Vegetables</a></li>
+      <li><a href="fruits.html">Fruits</a></li>
+      <li><a href="leafygreens.html">Leafy Greens</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="nav-actions">
+      <label class="switch">
+        <input type="checkbox" id="theme-toggle">
+        <span class="slider">🌙</span>
+      </label>
+      <a href="login.html" class="btn btn-primary">Login</a>
+    </div>
+  </nav>
+
+  <main class="product-page">
+    <div class="page-header animate-slide-up">
+      <h1>Fresh Vegetables</h1>
+      <p>Direct from the farm to your kitchen.</p>
+    </div>
+
+    <div class="filters-bar animate-fade-in">
+      <div class="search-box">
+        <input type="text" class="search-input" placeholder="Search vegetables (e.g., Tomato)">
+        <button class="mic-btn" title="Search by Voice">🎤</button>
+      </div>
+      <div class="sort-box">
+        <select class="input-field" style="padding: 10px; border-radius: 8px;">
+          <option>Sort by: Default</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      
+      <!-- Product 1 -->
+      <div class="product-card animate-fade-in">
+        <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&q=80" alt="Tomato" class="product-img">
+        <div class="product-info">
+          <h3>Organic Tomato</h3>
+          <div class="price">₹40 / kg</div>
+          <div class="stock">In Stock: 50kg</div>
+          <div class="benefits">
+            <strong>Nutrition:</strong> Vit C, Potassium<br>
+            <strong>Benefits:</strong> Good for heart and skin.
+          </div>
+          <div class="card-actions">
+            <div class="qty-control">
+              <button onclick="changeQty('veg1', -1)">-</button>
+              <input type="number" id="qty-veg1" value="1" min="1">
+              <button onclick="changeQty('veg1', 1)">+</button>
+            </div>
+            <button class="btn btn-primary add-btn" id="btn-veg1" onclick="addToCart('veg1', 'Organic Tomato', 40, 'tomato')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card animate-fade-in" style="animation-delay: 0.1s">
+        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&q=80" alt="Potato" class="product-img">
+        <div class="product-info">
+          <h3>Farm Fresh Potato</h3>
+          <div class="price">₹30 / kg</div>
+          <div class="stock">In Stock: 100kg</div>
+          <div class="benefits">
+            <strong>Nutrition:</strong> Carbs, Fiber<br>
+            <strong>Benefits:</strong> Energy boosting.
+          </div>
+          <div class="card-actions">
+            <div class="qty-control">
+              <button onclick="changeQty('veg2', -1)">-</button>
+              <input type="number" id="qty-veg2" value="1" min="1">
+              <button onclick="changeQty('veg2', 1)">+</button>
+            </div>
+            <button class="btn btn-primary add-btn" id="btn-veg2" onclick="addToCart('veg2', 'Farm Fresh Potato', 30, 'potato')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card animate-fade-in" style="animation-delay: 0.2s">
+        <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&q=80" alt="Onion" class="product-img">
+        <div class="product-info">
+          <h3>Red Onion</h3>
+          <div class="price">₹50 / kg</div>
+          <div class="stock">In Stock: 80kg</div>
+          <div class="benefits">
+            <strong>Nutrition:</strong> Antioxidants<br>
+            <strong>Benefits:</strong> Reduces inflammation.
+          </div>
+          <div class="card-actions">
+            <div class="qty-control">
+              <button onclick="changeQty('veg3', -1)">-</button>
+              <input type="number" id="qty-veg3" value="1" min="1">
+              <button onclick="changeQty('veg3', 1)">+</button>
+            </div>
+            <button class="btn btn-primary add-btn" id="btn-veg3" onclick="addToCart('veg3', 'Red Onion', 50, 'onion')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card animate-fade-in" style="animation-delay: 0.3s">
+        <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&q=80" alt="Carrot" class="product-img">
+        <div class="product-info">
+          <h3>Crunchy Carrot</h3>
+          <div class="price">₹60 / kg</div>
+          <div class="stock">In Stock: 40kg</div>
+          <div class="benefits">
+            <strong>Nutrition:</strong> Vit A, Beta-carotene<br>
+            <strong>Benefits:</strong> Improves eyesight.
+          </div>
+          <div class="card-actions">
+            <div class="qty-control">
+              <button onclick="changeQty('veg4', -1)">-</button>
+              <input type="number" id="qty-veg4" value="1" min="1">
+              <button onclick="changeQty('veg4', 1)">+</button>
+            </div>
+            <button class="btn btn-primary add-btn" id="btn-veg4" onclick="addToCart('veg4', 'Crunchy Carrot', 60, 'carrot')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- Voice Popup -->
+  <div class="voice-popup" id="voicePopup">
+    <div class="voice-waves">
+      <div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div>
+    </div>
+    <span>Listening...</span>
+  </div>
+
+  <script src="js/darkmode.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/voice.js"></script>
+  <script>window.CURRENT_CATEGORY = 'vegetables';</script>
+  <script src="js/tamil-dictionary.js"></script>
+  <script src="js/farmer-products.js"></script>
+</body>
+</html>

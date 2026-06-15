@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - GreenHarvest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .cart-container { padding: 100px 5% 50px; min-height: 80vh; }
+    .cart-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+    
+    .cart-items { background: var(--card-bg); border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+    .cart-item:last-child { border-bottom: none; }
+    
+    .cart-item-info { display: flex; align-items: center; gap: 15px; }
+    .cart-item-img { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; background: #eee; }
+    
+    .qty-control { display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+    .qty-control button { background: var(--bg-color); border: none; width: 30px; height: 35px; cursor: pointer; color: var(--text-color); }
+    .qty-control input { width: 40px; height: 35px; text-align: center; border: none; background: transparent; color: var(--text-color); }
+    
+    .remove-btn { color: red; cursor: pointer; border: none; background: transparent; font-weight: bold; }
+    
+    .cart-summary { background: var(--card-bg); border-radius: 15px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); height: fit-content; position: sticky; top: 100px; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--text-light); }
+    .summary-total { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 20px; border-top: 2px dashed var(--border-color); font-size: 1.2rem; font-weight: bold; color: var(--text-color); }
+    
+    .empty-cart { text-align: center; padding: 50px; color: var(--text-light); }
+    
+    @media (max-width: 768px) {
+      .cart-grid { grid-template-columns: 1fr; }
+      .cart-item { flex-direction: column; align-items: flex-start; gap: 15px; }
+      .cart-item-actions { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar glass">
+    <div class="nav-brand"><h2>🌾 GreenHarvest</h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="vegetables.html">Vegetables</a></li>
+      <li><a href="cart.html" style="color:var(--primary-color)">Cart</a></li>
+    </ul>
+    <div class="nav-actions">
+      <label class="switch"><input type="checkbox" id="theme-toggle"><span class="slider">🌙</span></label>
+      <a href="login.html" class="btn btn-primary">Login</a>
+    </div>
+  </nav>
+
+  <div class="cart-container animate-fade-in">
+    <h1 style="color: var(--primary-color); margin-bottom: 30px;">Shopping Cart</h1>
+    
+    <div class="cart-grid">
+      <div class="cart-items" id="cartItemsContainer">
+        <!-- JS will populate this -->
+      </div>
+      
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div style="margin-top:20px;">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>GST (5%)</span>
+            <span id="tax">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span style="color:var(--primary-color)">Free</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="total">₹0</span>
+          </div>
+          <button class="btn btn-primary" style="width: 100%; margin-top: 25px; padding: 15px; font-size: 1.1rem;" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/darkmode.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    // Cart Page Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const renderCart = () => {
+        const cart = JSON.parse(localStorage.getItem('greenharvest_cart')) || [];
+        const container = document.getElementById('cartItemsContainer');
+        
+        if (cart.length === 0) {
+          container.innerHTML = `
+            <div class="empty-cart">
+              <h2 style="margin-bottom:15px">Your cart is empty</h2>
+              <a href="vegetables.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+          `;
+          document.getElementById('subtotal').innerText = '₹0';
+          document.getElementById('tax').innerText = '₹0';
+          document.getElementById('total').innerText = '₹0';
+          return;
+        }
+
+        let html = '';
+        let subtotal = 0;
+        
+        cart.forEach(item => {
+          subtotal += item.price * item.qty;
+          html += `
+            <div class="cart-item animate-slide-left">
+              <div class="cart-item-info">
+                <div class="cart-item-img" style="display:flex; align-items:center; justify-content:center; font-size:2rem; background:var(--bg-color)">
+                  ${item.name.includes('Tomato') ? '🍅' : (item.name.includes('Potato') ? '🥔' : '🧅')}
+                </div>
+                <div>
+                  <h4 style="margin-bottom:5px">${item.name}</h4>
+                  <p style="color:var(--primary-color); font-weight:bold">₹${item.price}/kg</p>
+                </div>
+              </div>
+              <div class="cart-item-actions">
+                <div class="qty-control">
+                  <button onclick="updateItemQty('${item.id}', -1)">-</button>
+                  <input type="number" value="${item.qty}" readonly>
+                  <button onclick="updateItemQty('${item.id}', 1)">+</button>
+                </div>
+                <div style="font-weight:bold; margin: 0 20px;">₹${item.price * item.qty}</div>
+                <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+              </div>
+            </div>
+          `;
+        });
+        
+        container.innerHTML = html;
+        
+        const tax = subtotal * 0.05;
+        const total = subtotal + tax;
+        
+        document.getElementById('subtotal').innerText = `₹${subtotal}`;
+        document.getElementById('tax').innerText = `₹${tax.toFixed(2)}`;
+        document.getElementById('total').innerText = `₹${total.toFixed(2)}`;
+      };
+
+      window.updateItemQty = (id, delta) => {
+        let cart = JSON.parse(localStorage.getItem('greenharvest_cart')) || [];
+        const item = cart.find(x => x.id === id);
+        if (item) {
+          item.qty += delta;
+          if (item.qty < 1) item.qty = 1;
+          localStorage.setItem('greenharvest_cart', JSON.stringify(cart));
+          renderCart();
+        }
+      };
+
+      window.removeItem = (id) => {
+        let cart = JSON.parse(localStorage.getItem('greenharvest_cart')) || [];
+        cart = cart.filter(x => x.id !== id);
+        localStorage.setItem('greenharvest_cart', JSON.stringify(cart));
+        renderCart();
+      };
+
+      window.checkout = () => {
+        const cart = JSON.parse(localStorage.getItem('greenharvest_cart')) || [];
+        if (cart.length === 0) {
+          alert("Your cart is empty!");
+          return;
+        }
+        const address = prompt("Please enter your delivery address:");
+        if (address && address.trim() !== "") {
+          alert(`Success! Your order will be delivered to:\n${address}\nThank you for shopping with GreenHarvest!`);
+          localStorage.removeItem('greenharvest_cart');
+          renderCart();
+        } else {
+          alert("Checkout cancelled. A valid address is required.");
+        }
+      };
+
+      renderCart();
+    });
+  </script>
+</body>
+</html>

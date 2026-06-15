@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - GreenHarvest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .about-header { padding: 150px 5% 80px; text-align: center; background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
+    .about-header h1 { font-size: 3rem; color: var(--primary-color); margin-bottom: 20px; }
+    
+    .mission-section { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 80px 5%; align-items: center; }
+    .mission-img { width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+    
+    .counters { display: flex; justify-content: space-around; background: var(--primary-color); color: white; padding: 60px 5%; text-align: center; }
+    .counter-item h3 { font-size: 3rem; margin-bottom: 10px; }
+    .counter-item p { font-size: 1.1rem; opacity: 0.9; }
+
+    @media (max-width: 768px) {
+      .mission-section { grid-template-columns: 1fr; }
+      .counters { flex-direction: column; gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar glass">
+    <div class="nav-brand"><h2>🌾 GreenHarvest</h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" style="color:var(--primary-color)">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <label class="switch"><input type="checkbox" id="theme-toggle"><span class="slider">🌙</span></label>
+    </div>
+  </nav>
+
+  <header class="about-header animate-fade-in">
+    <h1>Empowering Local Farmers</h1>
+    <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto; color: var(--text-light)">
+      GreenHarvest connects farmers directly to consumers, cutting out the middlemen to ensure fair pricing and farm-fresh quality.
+    </p>
+  </header>
+
+  <section class="mission-section animate-slide-up">
+    <div>
+      <h2 style="font-size: 2.2rem; margin-bottom: 20px; color: var(--primary-color)">Our Mission</h2>
+      <p style="margin-bottom: 15px; line-height: 1.8;">
+        We believe that everyone deserves access to healthy, organic, and naturally grown food. By leveraging technology, we've created a marketplace where local farmers can thrive.
+      </p>
+      <p style="line-height: 1.8;">
+        Our platform supports farmers with analytics, voice-based product uploads, and direct payouts, while providing consumers with transparency and freshness they can trust.
+      </p>
+    </div>
+    <div>
+      <img src="https://images.unsplash.com/photo-1595855767220-43aeb29a259c?w=800&q=80" alt="Farmers" class="mission-img hover-zoom">
+    </div>
+  </section>
+
+  <section class="counters">
+    <div class="counter-item">
+      <h3 class="count" data-target="5420">0</h3>
+      <p>Happy Customers</p>
+    </div>
+    <div class="counter-item">
+      <h3 class="count" data-target="380">0</h3>
+      <p>Farmers Connected</p>
+    </div>
+    <div class="counter-item">
+      <h3 class="count" data-target="15000">0</h3>
+      <p>Products Sold</p>
+    </div>
+  </section>
+
+  <script src="js/darkmode.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // Animated Counters
+    const counters = document.querySelectorAll('.count');
+    const speed = 200;
+    
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const inc = target / speed;
+        
+        if (count < target) {
+          counter.innerText = Math.ceil(count + inc);
+          setTimeout(updateCount, 10);
+        } else {
+          counter.innerText = target + '+';
+        }
+      };
+      
+      // Basic Intersection Observer to start animation when in view
+      const observer = new IntersectionObserver((entries) => {
+        if(entries[0].isIntersecting) {
+          updateCount();
+          observer.disconnect();
+        }
+      });
+      observer.observe(counter);
+    });
+  </script>
+</body>
+</html>

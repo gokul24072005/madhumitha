@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard - GreenHarvest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .dashboard-container { padding: 100px 5% 50px; }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .dash-search { position: relative; width: 400px; }
+    .dash-search input { width: 100%; padding: 12px 20px; border-radius: 30px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); outline: none; }
+    .dash-search .mic-btn { position: absolute; right: 15px; top: 10px; background: none; border: none; cursor: pointer; font-size: 1.2rem; }
+    
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+    .stat-card { background: var(--card-bg); padding: 25px; border-radius: 15px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 20px; }
+    .stat-icon { font-size: 2.5rem; }
+    .stat-info h4 { color: var(--text-light); font-size: 0.9rem; margin-bottom: 5px; }
+    .stat-info p { font-size: 1.5rem; font-weight: bold; }
+    
+    .trending-section h2 { margin-bottom: 20px; color: var(--primary-color); }
+    .trending-scroll { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; }
+    .trend-card { min-width: 200px; background: var(--card-bg); border-radius: 15px; padding: 15px; border: 1px solid var(--border-color); text-align: center; }
+    .trend-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar glass">
+    <div class="nav-brand"><h2>🌾 GreenHarvest</h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="vegetables.html">Shop</a></li>
+      <li><a href="dashboard.html" style="color:var(--primary-color)">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <label class="switch"><input type="checkbox" id="theme-toggle"><span class="slider">🌙</span></label>
+      <a href="cart.html" class="cart-icon" style="font-size:1.5rem">🛒</a>
+      <a href="#" onclick="logout()" class="btn btn-outline">Logout</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-container animate-fade-in">
+    <div class="dash-header">
+      <div>
+        <h1>Welcome Back, <span id="userName" style="color: var(--primary-color)">Customer</span>!</h1>
+        <p style="color: var(--text-light); margin-top: 5px;">Here is your activity overview.</p>
+      </div>
+      <div class="dash-search">
+        <input type="text" placeholder="Search orders or products...">
+        <button class="mic-btn" title="Voice Search">🎤</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card hover-zoom">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <h4>Total Orders</h4>
+          <p>12</p>
+        </div>
+      </div>
+      <div class="stat-card hover-zoom">
+        <div class="stat-icon">💚</div>
+        <div class="stat-info">
+          <h4>Wishlist Items</h4>
+          <p>5</p>
+        </div>
+      </div>
+      <div class="stat-card hover-zoom">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <h4>Saved with us</h4>
+          <p>₹1,240</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="trending-section">
+      <h2>Trending Near You</h2>
+      <div class="trending-scroll">
+        <div class="trend-card">
+          <div style="font-size:4rem; margin-bottom:10px">🥭</div>
+          <h4>Alphonso Mango</h4>
+          <p style="color:var(--primary-color); font-weight:bold">₹150/kg</p>
+          <a href="fruits.html" class="btn btn-primary" style="padding: 5px 15px; margin-top:10px; display:inline-block; font-size:0.9rem">View</a>
+        </div>
+        <div class="trend-card">
+          <div style="font-size:4rem; margin-bottom:10px">🥬</div>
+          <h4>Organic Spinach</h4>
+          <p style="color:var(--primary-color); font-weight:bold">₹30/bunch</p>
+          <a href="leafygreens.html" class="btn btn-primary" style="padding: 5px 15px; margin-top:10px; display:inline-block; font-size:0.9rem">View</a>
+        </div>
+        <div class="trend-card">
+          <div style="font-size:4rem; margin-bottom:10px">🍓</div>
+          <h4>Fresh Strawberries</h4>
+          <p style="color:var(--primary-color); font-weight:bold">₹200/box</p>
+          <a href="fruits.html" class="btn btn-primary" style="padding: 5px 15px; margin-top:10px; display:inline-block; font-size:0.9rem">View</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/darkmode.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (user && user.name) {
+        document.getElementById('userName').innerText = user.name;
+      }
+    });
+    function logout() {
+      localStorage.removeItem('user');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

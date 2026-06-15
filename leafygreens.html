@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leafy Greens - GreenHarvest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <nav class="navbar glass">
+    <div class="nav-brand"><h2>🌾 GreenHarvest</h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="vegetables.html">Vegetables</a></li>
+      <li><a href="fruits.html">Fruits</a></li>
+      <li><a href="leafygreens.html" style="color:var(--primary-color)">Leafy Greens</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="nav-actions">
+      <label class="switch"><input type="checkbox" id="theme-toggle"><span class="slider">🌙</span></label>
+      <a href="cart.html" class="cart-icon">🛒</a>
+    </div>
+  </nav>
+
+  <main class="product-page">
+    <div class="page-header animate-slide-up">
+      <h1>Leafy Greens</h1>
+      <p>Packed with iron and freshness.</p>
+    </div>
+
+    <div class="filters-bar animate-fade-in">
+      <div class="search-box">
+        <input type="text" class="search-input" placeholder="Search greens (e.g., Spinach)">
+        <button class="mic-btn" title="Search by Voice">🎤</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      
+      <!-- Green 1 -->
+      <div class="product-card animate-fade-in">
+        <div style="position:relative">
+          <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&q=80" alt="Spinach" class="product-img">
+          <span style="position:absolute; top:10px; right:10px; background:var(--primary-color); color:white; padding:5px 10px; border-radius:20px; font-size:0.8rem">100% Organic</span>
+        </div>
+        <div class="product-info">
+          <h3>Fresh Spinach (Palak)</h3>
+          <div class="price">₹30 / bunch</div>
+          <div class="stock">Freshness: ⭐⭐⭐⭐⭐</div>
+          <div class="benefits">
+            <strong>Nutrition:</strong> Iron, Calcium<br>
+            <strong>Benefits:</strong> Strengthens bones.
+          </div>
+          <div class="card-actions">
+            <div class="qty-control">
+              <button onclick="changeQty('green1', -1)">-</button>
+              <input type="number" id="qty-green1" value="1" min="1">
+              <button onclick="changeQty('green1', 1)">+</button>
+            </div>
+            <button class="btn btn-primary add-btn" id="btn-green1" onclick="addToCart('green1', 'Spinach', 30, 'spinach')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="voice-popup" id="voicePopup">
+    <div class="voice-waves"><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div></div>
+    <span>Listening...</span>
+  </div>
+
+  <script src="js/darkmode.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/voice.js"></script>
+  <script>window.CURRENT_CATEGORY = 'leafygreens';</script>
+  <script src="js/tamil-dictionary.js"></script>
+  <script src="js/farmer-products.js"></script>
+</body>
+</html>

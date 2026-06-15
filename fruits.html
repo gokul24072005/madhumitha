@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruits - GreenHarvest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <nav class="navbar glass">
+    <div class="nav-brand"><h2>🌾 GreenHarvest</h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="vegetables.html">Vegetables</a></li>
+      <li><a href="fruits.html" style="color:var(--primary-color)">Fruits</a></li>
+      <li><a href="leafygreens.html">Leafy Greens</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="nav-actions">
+      <label class="switch"><input type="checkbox" id="theme-toggle"><span class="slider">🌙</span></label>
+      <a href="cart.html" class="cart-icon">🛒</a>
+    </div>
+  </nav>
+
+  <main class="product-page">
+    <div class="page-header animate-slide-up">
+      <h1>Fresh Fruits</h1>
+      <p>Naturally sweet and organic.</p>
+    </div>
+
+    <div class="filters-bar animate-fade-in">
+      <div class="search-box">
+        <input type="text" class="search-input" placeholder="Search fruits (e.g., Mango)">
+        <button class="mic-btn" title="Search by Voice">🎤</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      
+      <!-- Fruit 1 -->
+      <div class="product-card animate-fade-in">
+        <img src="https://images.unsplash.com/photo-1550258859-d65af113b2ba?w=400&q=80" alt="Mango" class="product-img">
+        <div class="product-info">
+          <h3>Alphonso Mango</h3>
+          <div class="price">₹150 / kg</div>
+          <div class="stock">In Stock: 20kg</div>
+          <div class="benefits">
+            <strong>Nutrition:</strong> Vit A, Vit C<br>
+            <strong>Benefits:</strong> Immunity booster.
+          </div>
+          <div class="card-actions">
+            <div class="qty-control">
+              <button onclick="changeQty('fruit1', -1)">-</button>
+              <input type="number" id="qty-fruit1" value="1" min="1">
+              <button onclick="changeQty('fruit1', 1)">+</button>
+            </div>
+            <button class="btn btn-primary add-btn" id="btn-fruit1" onclick="addToCart('fruit1', 'Alphonso Mango', 150, 'mango')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fruit 2 -->
+      <div class="product-card animate-fade-in" style="animation-delay:0.1s">
+        <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6faa6?w=400&q=80" alt="Apple" class="product-img">
+        <div class="product-info">
+          <h3>Kashmiri Apple</h3>
+          <div class="price">₹120 / kg</div>
+          <div class="stock">In Stock: 50kg</div>
+          <div class="benefits">
+            <strong>Nutrition:</strong> Fiber, Antioxidants<br>
+            <strong>Benefits:</strong> Keeps doctor away.
+          </div>
+          <div class="card-actions">
+            <div class="qty-control">
+              <button onclick="changeQty('fruit2', -1)">-</button>
+              <input type="number" id="qty-fruit2" value="1" min="1">
+              <button onclick="changeQty('fruit2', 1)">+</button>
+            </div>
+            <button class="btn btn-primary add-btn" id="btn-fruit2" onclick="addToCart('fruit2', 'Kashmiri Apple', 120, 'apple')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fruit 3 -->
+      <div class="product-card animate-fade-in" style="animation-delay:0.2s">
+        <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=400&q=80" alt="Strawberry" class="product-img">
+        <div class="product-info">
+          <h3>Strawberry Box</h3>
+          <div class="price">₹200 / box</div>
+          <div class="stock">In Stock: 15 boxes</div>
+          <div class="benefits">
+            <strong>Nutrition:</strong> Manganese, Folate<br>
+            <strong>Benefits:</strong> Heart healthy.
+          </div>
+          <div class="card-actions">
+            <div class="qty-control">
+              <button onclick="changeQty('fruit3', -1)">-</button>
+              <input type="number" id="qty-fruit3" value="1" min="1">
+              <button onclick="changeQty('fruit3', 1)">+</button>
+            </div>
+            <button class="btn btn-primary add-btn" id="btn-fruit3" onclick="addToCart('fruit3', 'Strawberry', 200, 'strawberry')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="voice-popup" id="voicePopup">
+    <div class="voice-waves"><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div></div>
+    <span>Listening...</span>
+  </div>
+
+  <script src="js/darkmode.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/voice.js"></script>
+  <script>window.CURRENT_CATEGORY = 'fruits';</script>
+  <script src="js/tamil-dictionary.js"></script>
+  <script src="js/farmer-products.js"></script>
+</body>
+</html>
